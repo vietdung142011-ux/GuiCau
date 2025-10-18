@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Heart of Stars</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style/style.css">
+  <style>
+    .message {
+      display: block;
+      text-align: center;
+      position: absolute;
+      top: 15%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: #fff;
+      font-family: 'Pacifico', cursive;
+      font-size: 36px;
+      text-shadow: 0 0 10px rgba(255, 255, 255, 0.6);
+    }
+    .subtitle {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 400;
+      font-size: 18px;
+      color: #ffb6c1;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="cosmic-bg"></div>
+  <canvas id="canvas"></canvas>
+  <img src="./style/561722941_794553890096206_8865503804409301128_n.jpg" class="center-image" alt="My Princess">
+  <div class="message">
+    <div>Send To You That: </div>
+    <div class="subtitle">I Love You So Much,My Girl</div>
+  </div>
+  <audio id="bg-music" loop autoplay>
+    <source src="./style/Beneath the Rain.mp3" type="audio/mpeg">
+  </audio>
+  <script>
+    fetch('./style/script.js')
+      .then(res => res.text())
+      .then(js => {
+        js = js.replace(/ctx\.fillText\(.*?\);/g, '// removed moving text');
+        js = js.replace(/context\.fillText\(.*?\);/g, '// removed moving text');
+        eval(js);
+      });
+  </script>
+</body>
+</html>
+
